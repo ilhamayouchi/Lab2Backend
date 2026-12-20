@@ -1,89 +1,40 @@
-# Product API - LAB 2 (Spring Boot)
+# LAB 2 : Développement d'une API REST CRUD avec Spring Boot
 
-API REST de gestion de produits avec stockage **en mémoire** (aucune base de données).
-Stack : Java 21, Spring Boot 3.3.5, Maven, Spring Web, Bean Validation.
+API REST de gestion de produits avec stockage **en mémoire** .
 
-## Prérequis
+## Test avec POST :
 
-- JDK 21
-- Maven 3.9+ (ou utiliser le Maven intégré de votre IDE)
-- Postman (pour la collection de tests)
+<img width="642" height="374" alt="image" src="https://github.com/user-attachments/assets/6e3784db-e2c1-4714-9046-12d8182a7465" />
 
-## Lancer le projet
+<img width="616" height="96" alt="image" src="https://github.com/user-attachments/assets/a15cd0a6-cf2f-4a0f-84b2-93ec6494f707" />
 
-```bash
-mvn spring-boot:run
-```
+## Les bad Requests :
 
-ou depuis l'IDE : exécuter la classe `ProductApiApplication`.
-L'API est disponible sur `http://localhost:8080`.
+<img width="641" height="389" alt="image" src="https://github.com/user-attachments/assets/6123557a-2a7e-4a60-8f48-2cd950ff0649" />
 
-Lancer les tests automatisés :
+<img width="640" height="323" alt="image" src="https://github.com/user-attachments/assets/6c10f363-3b5f-4632-a573-cbbed88a49e2" />
 
-```bash
-mvn test
-```
+<img width="644" height="325" alt="image" src="https://github.com/user-attachments/assets/b382d410-27bb-4f01-8966-9fdd9dd31bfe" />
 
-## Architecture
 
-```
-com.example.productapi
-├── ProductApiApplication      point d'entrée (@SpringBootApplication)
-├── controller/                ProductController (endpoints REST, mince)
-├── service/                   ProductService (logique métier)
-├── repository/                ProductRepository (stockage en mémoire)
-├── model/                     Product (entité métier)
-├── dto/                       ProductRequest, ProductResponse (records Java)
-└── exception/                 exceptions métier + GlobalExceptionHandler
-```
+## Test avec GET  : 
 
-## Endpoints
+<img width="641" height="393" alt="image" src="https://github.com/user-attachments/assets/10334f37-1078-47ee-af7f-0fc6b8243ce5" />
 
-| Méthode | URL | Description | Succès | Erreurs |
-|---|---|---|---|---|
-| POST | `/api/products` | Créer un produit | 201 | 400 |
-| GET | `/api/products` | Lister les produits | 200 | |
-| GET | `/api/products/{id}` | Produit par id | 200 | 404 |
-| GET | `/api/products/search?name=` | Recherche par nom (exercice 1) | 200 | 400 |
-| PUT | `/api/products/{id}` | Modifier un produit | 200 | 400, 404 |
-| DELETE | `/api/products/{id}` | Supprimer un produit | 204 | 404 |
+<img width="642" height="350" alt="image" src="https://github.com/user-attachments/assets/b40d6f44-95eb-4e2d-8815-e07f7767485b" />
 
-### Exemple
 
-```bash
-curl -X POST http://localhost:8080/api/products \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Ordinateur Portable","description":"Laptop 15 pouces","price":1200.50,"quantity":10}'
-```
+## PUT  :
 
-### Règles de validation
+<img width="637" height="327" alt="image" src="https://github.com/user-attachments/assets/78d18b55-f113-4dc5-bab2-190791a97281" />
 
-- `name` : obligatoire, non vide
-- `price` : obligatoire, strictement positif
-- `quantity` : obligatoire, entre 0 et 1000 (au-delà : `InvalidQuantityException`, exercice 2)
+## PATCH Bad request : 
 
-### Format des erreurs
+<img width="635" height="326" alt="image" src="https://github.com/user-attachments/assets/c8ec555b-a9c6-4947-9595-54d05a99217b" />
 
-```json
-{ "name": "Le nom est obligatoire" }          // 400 validation (clé = champ)
-{ "error": "Produit introuvable avec l'id: 999" }  // 404
-```
+## DELETE : 
 
-## Exercices réalisés
+<img width="645" height="352" alt="image" src="https://github.com/user-attachments/assets/c8be778c-bb68-4bf2-863d-ec10b1c15bfc" />
 
-1. `GET /api/products/search?name=...` : recherche insensible à la casse.
-2. `InvalidQuantityException` : quantité > 1000, renvoie 400.
-3. DTOs convertis en **records** Java.
-
-## Tests Postman
-
-Dans `postman/` : importer la collection `LAB2 - Product API Spring Boot` et
-l'environnement `Local Product API`, sélectionner l'environnement, démarrer l'application,
-puis lancer la collection avec le Collection Runner (ordre : Création, Lecture,
-Modification, Suppression). La variable `productId` est renseignée automatiquement
-par la première requête.
-
-## Remarque
-
-Les données sont perdues à chaque redémarrage : le LAB 3 remplacera le stockage
-en mémoire par Spring Data JPA, Hibernate et MySQL.
+## DELETE Vérifier suppression  : 
+<img width="643" height="330" alt="image" src="https://github.com/user-attachments/assets/fade19d2-8d11-4129-a9ba-70d6f04f4916" />
